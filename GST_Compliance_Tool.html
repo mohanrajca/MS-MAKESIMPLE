@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GST Compliance Suite | MS Associates</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+:root{
+  --green:#0d6e3a;--green-light:#1a9e52;--green-pale:#e8f5ee;
+  --navy:#0f2942;--blue:#1a5276;
+  --orange:#d97706;--orange-pale:#fef3c7;
+  --red:#dc2626;--red-pale:#fef2f2;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow-md:0 4px 12px rgba(0,0,0,.1);--shadow-lg:0 8px 24px rgba(0,0,0,.12);
+  --radius:8px;--radius-lg:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f0f4f0;color:var(--gray-800);font-size:14px;min-height:100vh}
+/* HEADER */
+.app-header{background:linear-gradient(135deg,#0d4a28 0%,#1a7a45 60%,#0d6e3a 100%);color:white;padding:0;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.header-top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.1)}
+.header-brand{display:flex;align-items:center;gap:12px}
+.header-brand .logo{width:40px;height:40px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;border:1px solid rgba(255,255,255,.2)}
+.header-brand h1{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.header-brand p{font-size:11px;opacity:.75;margin-top:1px}
+.header-controls{display:flex;gap:8px;align-items:center}
+.fy-select{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:white;padding:6px 12px;border-radius:6px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer}
+.fy-select option{background:#1a7a45;color:white}
+.btn-header{padding:7px 14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:white;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-header:hover{background:rgba(255,255,255,.22)}
+/* NAV TABS */
+.nav-tabs{display:flex;gap:0;overflow-x:auto;padding:0 24px;background:rgba(0,0,0,.1)}
+.nav-tab{padding:11px 18px;cursor:pointer;font-size:13px;font-weight:500;color:rgba(255,255,255,.7);border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;font-family:'DM Sans',sans-serif}
+.nav-tab:hover{color:white;background:rgba(255,255,255,.08)}
+.nav-tab.active{color:white;border-bottom-color:#7de8a8;font-weight:600}
+/* LAYOUT */
+.content{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+/* CARDS */
+.card{background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);padding:20px;margin-bottom:16px}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--gray-100)}
+.card-title{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+.card-title .icon{width:28px;height:28px;background:var(--green-pale);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px}
+/* FORMS */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.span2{grid-column:span 2}
+.form-group.span3{grid-column:span 3}
+label{font-size:11px;font-weight:600;color:var(--gray-600);letter-spacing:.3px;text-transform:uppercase}
+input,select,textarea{padding:8px 11px;border:1.5px solid var(--gray-200);border-radius:6px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--gray-800);transition:border .15s,box-shadow .15s;background:white}
+input:focus,select:focus,textarea:focus{border-color:var(--green-light);outline:none;box-shadow:0 0 0 3px rgba(26,158,82,.1)}
+input[readonly]{background:var(--gray-50);color:var(--gray-600)}
+.hint{font-size:10px;color:var(--gray-400);margin-top:2px}
+/* RESULT BOX */
+.result-panel{background:linear-gradient(135deg,#f0faf4,#e8f5ee);border:1.5px solid #a7d7b8;border-radius:var(--radius-lg);padding:18px}
+.result-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed #c5e8d0;font-size:13px}
+.result-row:last-child{border:none;padding-top:10px;font-weight:700;font-size:16px;color:var(--navy)}
+.result-row.sub{padding-left:14px;color:var(--gray-600);font-size:12px}
+.result-row .label{color:var(--gray-700)}
+.result-row .value{font-weight:600;font-family:'DM Mono',monospace}
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.2px}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-red{background:#fee2e2;color:#991b1b}
+.badge-orange{background:#fef3c7;color:#92400e}
+.badge-blue{background:#dbeafe;color:#1e40af}
+.badge-gray{background:var(--gray-100);color:var(--gray-600)}
+.badge-purple{background:#ede9fe;color:#5b21b6}
+/* ALERTS */
+.alert{padding:11px 14px;border-radius:8px;margin:8px 0;font-size:13px;line-height:1.55;display:flex;gap:10px;align-items:flex-start}
+.alert .icon{flex-shrink:0;margin-top:1px}
+.alert-success{background:#f0fdf4;border:1px solid #86efac;color:#14532d}
+.alert-warning{background:#fffbeb;border:1px solid #fcd34d;color:#78350f}
+.alert-danger{background:#fef2f2;border:1px solid #fca5a5;color:#7f1d1d}
+.alert-info{background:#eff6ff;border:1px solid #93c5fd;color:#1e3a8a}
+/* BUTTONS */
+.btn{padding:9px 18px;border:none;border-radius:7px;cursor:pointer;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--green);color:white}
+.btn-primary:hover{background:#0a5a2f}
+.btn-secondary{background:var(--gray-100);color:var(--gray-700)}
+.btn-secondary:hover{background:var(--gray-200)}
+.btn-danger{background:var(--red);color:white}
+.btn-orange{background:var(--orange);color:white}
+.btn-blue{background:var(--blue);color:white}
+.btn-sm{padding:5px 12px;font-size:12px}
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{background:var(--navy);color:white;padding:10px 12px;text-align:left;font-weight:600;font-size:12px;letter-spacing:.3px}
+.data-table td{padding:9px 12px;border-bottom:1px solid var(--gray-100);vertical-align:middle}
+.data-table tr:hover td{background:var(--gray-50)}
+.data-table tr:nth-child(even) td{background:#f9fffe}
+.data-table input{border:1px solid var(--gray-200);padding:5px 8px;font-size:12px;width:100%;border-radius:4px}
+/* 2-COL GRID */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+@media(max-width:700px){.two-col,.three-col{grid-template-columns:1fr}}
+
+/* DUE DATE TRACKER */
+.due-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:8px}
+.due-card{border-radius:10px;padding:14px;border:1.5px solid var(--gray-200);background:white;transition:transform .15s}
+.due-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.due-card.overdue{border-color:#fca5a5;background:#fff5f5}
+.due-card.urgent{border-color:#fcd34d;background:#fffdf0}
+.due-card.ok{border-color:#86efac;background:#f0fdf4}
+.due-card .return-name{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.due-card .period{font-size:11px;color:var(--gray-400);margin-bottom:8px}
+.due-card .due-date{font-size:12px;color:var(--gray-700);margin-bottom:6px}
+.due-card .days{font-size:22px;font-weight:700;font-family:'DM Mono',monospace}
+.due-card.overdue .days{color:var(--red)}
+.due-card.urgent .days{color:var(--orange)}
+.due-card.ok .days{color:var(--green)}
+/* FOOTER */
+footer{background:var(--gray-800);color:var(--gray-400);text-align:center;padding:14px;font-size:11px;margin-top:40px}
+
+/* Progress bar */
+.progress-wrap{height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:3px;transition:width .4s ease}
+/* Scrollable table wrapper */
+.table-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--gray-200)}
+/* Toggle switch */
+.toggle-group{display:flex;background:var(--gray-100);border-radius:8px;padding:3px;gap:2px}
+.toggle-btn{padding:6px 14px;border:none;background:transparent;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--gray-600);transition:all .2s}
+.toggle-btn.active{background:white;color:var(--green);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="logo">📊</div>
+      <div>
+        <h1>GST Compliance Suite</h1>
+        <p>MS Associates, Coimbatore · Late Fee, Due Dates, GST Calculator &amp; More</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select class="fy-select" id="fyMain" onchange="onFYChange()">
+        <option value="2026-27">FY 2026-27</option>
+        <option value="2025-26">FY 2025-26</option>
+        <option value="2024-25" selected>FY 2024-25</option>
+        <option value="2023-24">FY 2023-24</option>
+      </select>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <div class="nav-tab active" onclick="showTab('lateFee',this)">⏱ Late Fee & Interest</div>
+    <div class="nav-tab" onclick="showTab('dueDates',this)">🗓 Due Date Tracker</div>
+    <div class="nav-tab" onclick="showTab('gstCalc',this)">🧮 GST Calculator</div>
+    <div class="nav-tab" onclick="showTab('itc',this)">✅ ITC Eligibility</div>
+    <div class="nav-tab" onclick="showTab('rateRef',this)">📖 Rate Reference</div>
+  </nav>
+</div>
+
+<div class="content">
+
+<!-- ============================================================ -->
+<!-- TAB 2: LATE FEE & INTEREST -->
+<!-- ============================================================ -->
+<div id="tab-lateFee" class="tab-panel active">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header"><div class="card-title"><div class="icon">⏱</div>Late Fee Calculator</div></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Return Type</label>
+          <select id="lfReturnType" onchange="calcLateFee()">
+            <option value="3b_monthly">GSTR-3B (Monthly)</option>
+            <option value="3b_quarterly">GSTR-3B (QRMP)</option>
+            <option value="1_monthly">GSTR-1 (Monthly)</option>
+            <option value="1_quarterly">GSTR-1 (Quarterly/IFF)</option>
+            <option value="9">GSTR-9 (Annual Return)</option>
+            <option value="9c">GSTR-9C (Reconciliation)</option>
+            <option value="4">GSTR-4 (Composition Annual)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Nil Return?</label>
+          <select id="lfNil" onchange="calcLateFee()">
+            <option value="no">No — Has Transactions</option>
+            <option value="yes">Yes — Nil Return</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Annual Turnover (₹)</label>
+          <input type="number" id="lfTurnover" placeholder="5000000" oninput="calcLateFee()">
+          <div class="hint">Required for GSTR-9 penalty cap</div>
+        </div>
+        <div class="form-group"><label>Due Date</label><input type="date" id="lfDueDate" oninput="calcLateFee()"></div>
+        <div class="form-group"><label>Actual Filing Date</label><input type="date" id="lfFilingDate" oninput="calcLateFee()"></div>
+        <div class="form-group"><label>Net Tax Liability (₹)</label><input type="number" id="lfTaxLiab" placeholder="0" oninput="calcLateFee()"></div>
+        <div class="form-group"><label>ITC Availed (₹)</label><input type="number" id="lfITC" placeholder="0" oninput="calcLateFee()"></div>
+        <div class="form-group"><label>Tax Paid in Cash (₹)</label><input type="number" id="lfTaxPaid" placeholder="0" oninput="calcLateFee()"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="icon">💰</div>Late Fee Result</div></div>
+        <div class="result-panel" id="lfResult">
+          <div class="result-row"><span class="label">Delay (Days)</span><span class="value" id="lf-delay">—</span></div>
+          <div class="result-row"><span class="label">Rate per Day (CGST)</span><span class="value" id="lf-rate-cgst">—</span></div>
+          <div class="result-row"><span class="label">Rate per Day (SGST)</span><span class="value" id="lf-rate-sgst">—</span></div>
+          <div class="result-row sub"><span class="label">CGST Late Fee</span><span class="value" id="lf-cgst-fee">—</span></div>
+          <div class="result-row sub"><span class="label">SGST Late Fee</span><span class="value" id="lf-sgst-fee">—</span></div>
+          <div class="result-row sub"><span class="label">Max Cap (per head)</span><span class="value" id="lf-cap">—</span></div>
+          <div class="result-row"><span class="label">Total Late Fee</span><span class="value" id="lf-total-fee">—</span></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:0">
+        <div class="card-header"><div class="card-title"><div class="icon">📈</div>Interest u/s 50 CGST</div></div>
+        <div class="result-panel" id="intResult" style="background:linear-gradient(135deg,#fff7ed,#fef3c7);border-color:#fcd34d">
+          <div class="result-row"><span class="label">Tax Liability</span><span class="value" id="int-liab">—</span></div>
+          <div class="result-row"><span class="label">ITC Utilized</span><span class="value" id="int-itc">—</span></div>
+          <div class="result-row"><span class="label">Cash Paid</span><span class="value" id="int-cash">—</span></div>
+          <div class="result-row"><span class="label">Balance Unpaid</span><span class="value" id="int-unpaid">—</span></div>
+          <div class="result-row"><span class="label">Interest Rate</span><span class="value" id="int-rate">18% p.a.</span></div>
+          <div class="result-row"><span class="label">Interest Amount</span><span class="value" id="int-amount" style="color:var(--red)">—</span></div>
+          <div class="result-row"><span class="label">Total Payable (Fee + Interest)</span><span class="value" id="int-total" style="color:var(--red);font-size:18px">—</span></div>
+        </div>
+      </div>
+      <div id="lfAlerts"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB 3: DUE DATE TRACKER -->
+<!-- ============================================================ -->
+<div id="tab-dueDates" class="tab-panel">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title"><div class="icon">🗓</div>GST Due Date Tracker — FY <span id="ddFY">2024-25</span></div>
+      <div style="display:flex;gap:8px">
+        <select id="ddType" onchange="renderDueDates()" style="font-size:12px;padding:5px 10px">
+          <option value="regular">Regular (Monthly GSTR-3B)</option>
+          <option value="qrmp">QRMP Scheme</option>
+          <option value="composition">Composition Dealer</option>
+        </select>
+        <select id="ddState" onchange="renderDueDates()" style="font-size:12px;padding:5px 10px">
+          <option value="20">Cat-1: TN/AP/TS/etc. (20th)</option>
+          <option value="22">Cat-2: States (22nd)</option>
+          <option value="24">Cat-3: States (24th)</option>
+        </select>
+      </div>
+    </div>
+    <div id="dueDateGrid"><!-- JS renders --></div>
+    <div class="alert alert-info" style="margin-top:14px"><span class="icon">ℹ️</span><span>Tamil Nadu falls under Category 1 — GSTR-3B due by 20th of following month. GSTR-1 due by 11th.</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB 4: GST CALCULATOR -->
+<!-- ============================================================ -->
+<div id="tab-gstCalc" class="tab-panel">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header"><div class="card-title"><div class="icon">🧮</div>GST Amount Calculator</div></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Transaction Type</label>
+          <select id="gcTxnType" onchange="calcGST()">
+            <option value="intra">Intra-State (CGST + SGST)</option>
+            <option value="inter">Inter-State (IGST)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>GST Rate</label>
+          <select id="gcRate" onchange="calcGST()">
+            <option value="0">0% — Exempt</option>
+            <option value="0.1">0.1% — Special</option>
+            <option value="3">3% — Gold/Silver</option>
+            <option value="5">5%</option>
+            <option value="12">12%</option>
+            <option value="18" selected>18%</option>
+            <option value="28">28%</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Amount Type</label>
+          <select id="gcAmtType" onchange="calcGST()">
+            <option value="excl">Exclusive of GST (Base Price)</option>
+            <option value="incl">Inclusive of GST (MRP / Total)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Amount (₹)</label><input type="number" id="gcAmt" placeholder="0" oninput="calcGST()"></div>
+        <div class="form-group"><label>Quantity</label><input type="number" id="gcQty" placeholder="1" min="1" value="1" oninput="calcGST()"></div>
+        <div class="form-group"><label>Discount (₹)</label><input type="number" id="gcDisc" placeholder="0" min="0" oninput="calcGST()"></div>
+      </div>
+      <div class="result-panel" id="gstCalcResult">
+        <div class="result-row"><span class="label">Base Value</span><span class="value" id="gc-base">—</span></div>
+        <div class="result-row sub"><span class="label">Discount</span><span class="value" id="gc-disc">—</span></div>
+        <div class="result-row"><span class="label">Taxable Value</span><span class="value" id="gc-taxable">—</span></div>
+        <div class="result-row sub" id="gc-cgst-row"><span class="label">CGST</span><span class="value" id="gc-cgst">—</span></div>
+        <div class="result-row sub" id="gc-sgst-row"><span class="label">SGST</span><span class="value" id="gc-sgst">—</span></div>
+        <div class="result-row sub" id="gc-igst-row"><span class="label">IGST</span><span class="value" id="gc-igst">—</span></div>
+        <div class="result-row"><span class="label">Total GST</span><span class="value" id="gc-gst-total">—</span></div>
+        <div class="result-row"><span class="label">Invoice Total</span><span class="value" id="gc-invoice" style="font-size:18px;color:var(--navy)">—</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title"><div class="icon">📊</div>Composition Scheme Rates</div></div>
+      <table class="data-table">
+        <thead><tr><th>Business Type</th><th>Turnover Limit</th><th>GST Rate</th></tr></thead>
+        <tbody>
+          <tr><td>Manufacturer / Trader</td><td>₹1.5 Cr</td><td><span class="badge badge-blue">1% (0.5+0.5)</span></td></tr>
+          <tr><td>Restaurants (no alcohol)</td><td>₹1.5 Cr</td><td><span class="badge badge-orange">5% (2.5+2.5)</span></td></tr>
+          <tr><td>Service Provider</td><td>₹50 Lakh</td><td><span class="badge badge-purple">6% (3+3)</span></td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-info" style="margin-top:12px"><span class="icon">📌</span><span><strong>E-Invoice:</strong> Mandatory for turnover &gt; ₹5 Cr. HSN: 4-digit (&lt;₹5Cr), 6-digit (&gt;₹5Cr), 8-digit (exports).</span></div>
+      <div class="alert alert-warning" style="margin-top:8px"><span class="icon">⚠️</span><span>RCM mandatory for: GTA services, legal services (advocate), import of services, security services, Director remuneration (from company).</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB 5: ITC ELIGIBILITY -->
+<!-- ============================================================ -->
+<div id="tab-itc" class="tab-panel">
+  <div class="card">
+    <div class="card-header"><div class="card-title"><div class="icon">✅</div>ITC Eligibility — Section 17(5) Blocked Credits</div></div>
+    <div class="table-wrap">
+      <table class="data-table" id="itcTable">
+        <thead><tr><th>Category</th><th>Expense / Purchase Type</th><th>ITC Status</th><th>Condition / Note</th></tr></thead>
+        <tbody id="itcBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title"><div class="icon">🔄</div>ITC Reversal Rules</div></div>
+    <table class="data-table">
+      <thead><tr><th>Rule</th><th>Situation</th><th>Reversal Amount</th></tr></thead>
+      <tbody>
+        <tr><td>Rule 42</td><td>ITC on inputs/input services used for exempt or non-business supply</td><td>Proportionate to exempt turnover / total turnover</td></tr>
+        <tr><td>Rule 43</td><td>ITC on capital goods used partly for exempt supply</td><td>5% p.a. per month of useful life (60 months)</td></tr>
+        <tr><td>Sec 16(2)(b)</td><td>Payment to supplier not made within 180 days</td><td>Full ITC claimed to be reversed + 18% interest</td></tr>
+        <tr><td>Sec 17(5)</td><td>Goods/services used for blocked purposes (see table above)</td><td>Full ITC blocked — not claimable</td></tr>
+        <tr><td>GSTR-2B mismatch</td><td>Supplier not filed or amount differs from 2B</td><td>Difference amount to be reversed in GSTR-3B</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB 6: RATE REFERENCE -->
+<!-- ============================================================ -->
+<div id="tab-rateRef" class="tab-panel">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title"><div class="icon">📖</div>GST Rate Reference</div>
+      <input type="text" id="rateSearch" placeholder="Search item, category, rate..." oninput="filterRates()" style="width:240px;font-size:12px;padding:6px 10px">
+    </div>
+    <div class="table-wrap">
+      <table class="data-table"><thead><tr><th>Category</th><th>Item / Service</th><th>GST Rate</th><th>HSN / SAC</th><th>Notes</th></tr></thead>
+      <tbody id="rateBody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<footer class="no-print">
+  <p>⚠️ For reference only. Rates subject to GST Council notifications. Verify before filing. | MS Associates, Coimbatore, Tamil Nadu</p>
+</footer>
+
+<script>
+// ============================================================
+// UTILITIES
+// ============================================================
+function fINR(n){
+  if(!n||isNaN(n))return'₹0';
+  const neg=n<0;n=Math.abs(Math.round(n));
+  let s=n.toString();
+  if(s.length<=3)return(neg?'-':'')+'₹'+s;
+  let l=s.slice(-3),r=s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',');
+  return(neg?'-':'')+'₹'+r+','+l;
+}
+function pN(id){const e=document.getElementById(id);return e?parseFloat(e.value)||0:0}
+function gV(id){const e=document.getElementById(id);return e?e.value:''}
+function sV(id,v){const e=document.getElementById(id);if(e)e.innerHTML=v}
+function daysBetween(a,b){return Math.floor((new Date(b)-new Date(a))/86400000)}
+function toINDate(d){if(!d)return'';const dt=new Date(d);return dt.toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric'})}
+
+// ============================================================
+// TABS
+// ============================================================
+function showTab(id,el){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  el.classList.add('active');
+}
+function onFYChange(){
+  const fy=gV('fyMain');
+  document.getElementById('ddFY').textContent=fy;
+  renderDueDates();
+}
+
+// ============================================================
+// LATE FEE CALCULATOR
+// ============================================================
+function calcLateFee(){
+  const rt=gV('lfReturnType'),isNil=gV('lfNil')==='yes';
+  const due=gV('lfDueDate'),filed=gV('lfFilingDate');
+  const liab=pN('lfTaxLiab'),itc=pN('lfITC'),paid=pN('lfTaxPaid');
+  const turnover=pN('lfTurnover');
+  if(!filed){return}
+  const dueD=due?new Date(due):new Date(filed);
+  const filedD=new Date(filed);
+  const delay=Math.max(0,daysBetween(dueD,filedD));
+  let cgstDay=isNil?10:25,sgstDay=isNil?10:25;
+  let maxPerHead=isNil?500:10000;
+  if(rt==='9'||rt==='9c'){cgstDay=100;sgstDay=100;maxPerHead=turnover>0?Math.round(turnover*0.005/2):2500000;}
+  const rawCGST=cgstDay*delay,rawSGST=sgstDay*delay;
+  const cgstFee=Math.min(rawCGST,maxPerHead),sgstFee=Math.min(rawSGST,maxPerHead);
+  const totalFee=cgstFee+sgstFee;
+  sV('lf-delay',delay+' days');
+  sV('lf-rate-cgst','₹'+cgstDay+'/day');
+  sV('lf-rate-sgst','₹'+sgstDay+'/day');
+  sV('lf-cgst-fee',fINR(cgstFee));
+  sV('lf-sgst-fee',fINR(sgstFee));
+  sV('lf-cap','₹'+maxPerHead.toLocaleString('en-IN')+' per head');
+  sV('lf-total-fee',`<span style="color:var(--red);font-size:17px">${fINR(totalFee)}</span>`);
+  // Interest
+  const unpaid=Math.max(0,liab-itc-paid);
+  const interest=unpaid>0&&delay>0?Math.round(unpaid*18/100*delay/365):0;
+  sV('int-liab',fINR(liab));
+  sV('int-itc',fINR(itc));
+  sV('int-cash',fINR(paid));
+  sV('int-unpaid',`<span style="color:${unpaid>0?'var(--red)':'var(--green)'}">${fINR(unpaid)}</span>`);
+  sV('int-rate',unpaid>0?'18% p.a.':'N/A');
+  sV('int-amount',`<span style="color:var(--red)">${fINR(interest)}</span>`);
+  sV('int-total',`<span style="color:var(--red);font-size:18px">${fINR(totalFee+interest)}</span>`);
+  let alerts='';
+  if(delay===0)alerts=`<div class="alert alert-success"><span class="icon">✅</span><span>Filed on time! No late fee applicable.</span></div>`;
+  else if(delay<=7)alerts=`<div class="alert alert-warning"><span class="icon">⚡</span><span>${delay} days delay. Total liability: ${fINR(totalFee+interest)}</span></div>`;
+  else alerts=`<div class="alert alert-danger"><span class="icon">🚨</span><span><strong>${delay} days delay!</strong> Late Fee: ${fINR(totalFee)} + Interest: ${fINR(interest)} = <strong>${fINR(totalFee+interest)}</strong></span></div>`;
+  document.getElementById('lfAlerts').innerHTML=alerts;
+}
+
+// ============================================================
+// DUE DATES
+// ============================================================
+const MONTHS_FULL=['April','May','June','July','August','September','October','November','December','January','February','March'];
+const MONTHS_SHORT=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+function renderDueDates(){
+  const fy=gV('fyMain')||'2024-25';
+  const type=gV('ddType')||'regular';
+  const stateDue=parseInt(gV('ddState')||'20');
+  const fyStart=parseInt(fy.split('-')[0]);
+  const today=new Date();
+  let html='<div class="due-grid">';
+  if(type==='regular'){
+    MONTHS_FULL.forEach((m,i)=>{
+      const mIdx=i<9?3+i:i-9;
+      const yr=i<9?fyStart:fyStart+1;
+      const nextMIdx=(mIdx+1)%12,nextYr=mIdx===11?yr+1:yr;
+      const g1=new Date(nextYr,nextMIdx,11);
+      const g3b=new Date(nextYr,nextMIdx,stateDue);
+      [[g1,'GSTR-1','11th '+MONTHS_SHORT[(i+1)%12]],[g3b,'GSTR-3B',stateDue+'th '+MONTHS_SHORT[(i+1)%12]]].forEach(([d,name,dateStr])=>{
+        const dl=Math.floor((d-today)/86400000);
+        const cls=dl<0?'overdue':dl<=7?'urgent':'ok';
+        const daysLabel=dl<0?`${Math.abs(dl)} days overdue`:dl===0?'Due Today':`${dl} days left`;
+        html+=`<div class="due-card ${cls}">
+          <div class="return-name">${name}</div>
+          <div class="period">${m} ${yr}</div>
+          <div class="due-date">Due: ${dateStr} ${nextYr}</div>
+          <div class="days">${dl<0?'-':'+'}${Math.abs(dl)}</div>
+          <div style="font-size:11px;margin-top:4px">${daysLabel}</div>
+          <div class="progress-wrap"><div class="progress-fill" style="width:${Math.min(100,Math.max(0,(1-dl/30)*100))}%;background:${dl<0?'var(--red)':dl<=7?'var(--orange)':'var(--green-light)'}"></div></div>
+        </div>`;
+      });
+    });
+  } else if(type==='qrmp'){
+    const quarters=[['Q1 Apr-Jun',fyStart,6,'Jul 13','Jul 22'],['Q2 Jul-Sep',fyStart,9,'Oct 13','Oct 22'],['Q3 Oct-Dec',fyStart,12,'Jan 13','Jan 22'],['Q4 Jan-Mar',fyStart+1,3,'Apr 13','Apr 22']];
+    quarters.forEach(([q,y,m,g1Str,g3bStr])=>{
+      html+=`<div class="due-card ok"><div class="return-name">GSTR-1 (IFF)</div><div class="period">${q} ${y}</div><div class="due-date">Due: ${g1Str} ${m<=3?y+1:y}</div><div style="font-size:12px;color:var(--green)">Quarterly</div></div>`;
+      html+=`<div class="due-card ok"><div class="return-name">GSTR-3B</div><div class="period">${q} ${y}</div><div class="due-date">Due: ${g3bStr} ${m<=3?y+1:y}</div><div style="font-size:12px;color:var(--green)">Quarterly</div></div>`;
+    });
+  } else {
+    const quarters=[['Q1 Apr-Jun',fyStart,'Jul 18'],['Q2 Jul-Sep',fyStart,'Oct 18'],['Q3 Oct-Dec',fyStart,'Jan 18'],['Q4 Jan-Mar',fyStart+1,'Apr 18']];
+    quarters.forEach(([q,y,d])=>html+=`<div class="due-card ok"><div class="return-name">CMP-08</div><div class="period">${q}</div><div class="due-date">Due: ${d} ${q.includes('Mar')?y:y}</div><div style="font-size:12px;color:var(--green)">Statement</div></div>`);
+    html+=`<div class="due-card ok"><div class="return-name">GSTR-4</div><div class="period">FY ${fy}</div><div class="due-date">Due: 30 Apr ${fyStart+1}</div><div style="font-size:12px;color:var(--green)">Annual Return</div></div>`;
+  }
+  html+='</div>';
+  document.getElementById('dueDateGrid').innerHTML=html;
+}
+
+// ============================================================
+// GST CALCULATOR
+// ============================================================
+function calcGST(){
+  const txn=gV('gcTxnType'),rate=parseFloat(gV('gcRate'))||0;
+  const amtType=gV('gcAmtType'),qty=pN('gcQty')||1,disc=pN('gcDisc');
+  const raw=pN('gcAmt')*qty;
+  let base,gstTotal,invoice;
+  if(amtType==='excl'){base=raw;gstTotal=Math.round(base*rate/100);invoice=base-disc+gstTotal;}
+  else{invoice=raw;base=Math.round(raw*100/(100+rate));gstTotal=raw-base;invoice=raw-disc;}
+  const isInter=txn==='inter';
+  const cgst=isInter?0:gstTotal/2,sgst=isInter?0:gstTotal/2,igst=isInter?gstTotal:0;
+  sV('gc-base',fINR(raw));
+  sV('gc-disc',disc>0?'- '+fINR(disc):'₹0');
+  sV('gc-taxable',fINR(base-disc));
+  document.getElementById('gc-cgst-row').style.display=isInter?'none':'flex';
+  document.getElementById('gc-sgst-row').style.display=isInter?'none':'flex';
+  document.getElementById('gc-igst-row').style.display=isInter?'flex':'none';
+  sV('gc-cgst',fINR(cgst)+` (${rate/2}%)`);
+  sV('gc-sgst',fINR(sgst)+` (${rate/2}%)`);
+  sV('gc-igst',fINR(igst)+` (${rate}%)`);
+  sV('gc-gst-total',fINR(gstTotal));
+  sV('gc-invoice',fINR(invoice));
+}
+
+// ============================================================
+// ITC DATA
+// ============================================================
+const ITC_DATA=[
+  {cat:'Motor Vehicle',desc:'Motor vehicle for personal use / ≤13 passengers',status:false,note:'Blocked u/s 17(5)(a). Exception: taxi, training, ambulance, further sale'},
+  {cat:'Motor Vehicle',desc:'Truck / goods transport vehicle',status:true,note:'Available — used for transportation of goods for business'},
+  {cat:'Motor Vehicle',desc:'Insurance / servicing of personal motor vehicle',status:false,note:'Blocked if vehicle ITC is blocked'},
+  {cat:'Food & Bev',desc:'Food, beverages, outdoor catering',status:false,note:'Blocked u/s 17(5)(b). Exception: if obligatory under law or same category supply'},
+  {cat:'Food & Bev',desc:'Health & fitness club membership',status:false,note:'Blocked u/s 17(5)(b)(ii)'},
+  {cat:'Construction',desc:'Works contract for immovable property',status:false,note:'Blocked u/s 17(5)(c). Exception: works contract for further supply'},
+  {cat:'Construction',desc:'Civil construction for own business building',status:false,note:'Blocked u/s 17(5)(d) — plant & machinery exception available'},
+  {cat:'Personal',desc:'Goods/services for personal consumption',status:false,note:'Blocked u/s 17(5)(g)'},
+  {cat:'Business',desc:'Raw materials for manufacturing',status:true,note:'Fully available — core input for taxable supply'},
+  {cat:'Business',desc:'Office supplies, stationery, IT equipment',status:true,note:'Available for business use'},
+  {cat:'Services',desc:'Professional fees (CA/CS/Advocate)',status:true,note:'Available — ensure valid tax invoice with GSTIN'},
+  {cat:'Services',desc:'Advocate services under RCM',status:true,note:'Available on self-invoice under RCM. Business use required'},
+  {cat:'Services',desc:'Internet, telecom, software subscriptions',status:true,note:'Available — business purpose with invoice'},
+  {cat:'Rent',desc:'Office space rent (commercial)',status:true,note:'Available — GST invoice from landlord with GSTIN'},
+  {cat:'Rent',desc:'Residential accommodation for employees',status:false,note:'Blocked — residential purpose'},
+  {cat:'Travel',desc:'Air/rail tickets for employee business travel',status:true,note:'Available — business trip with valid invoice'},
+  {cat:'Travel',desc:'Hotel accommodation for business',status:true,note:'Available — ensure GST invoice with company GSTIN'},
+  {cat:'Capital',desc:'Plant & machinery for manufacturing',status:true,note:'Available — over useful life or in first year'},
+  {cat:'Capital',desc:'Computers, servers, office equipment',status:true,note:'Available for business use'},
+  {cat:'Employee',desc:'Employee transportation (obligatory)',status:true,note:'Available where employer is obligated by law'},
+  {cat:'Employee',desc:'Employee group health insurance (obligatory)',status:true,note:'Available if obligatory under statute'},
+];
+function renderITC(){
+  document.getElementById('itcBody').innerHTML=ITC_DATA.map(r=>
+    `<tr><td><span class="badge badge-gray">${r.cat}</span></td><td>${r.desc}</td>
+    <td>${r.status?'<span class="badge badge-green">✅ Available</span>':'<span class="badge badge-red">❌ Blocked</span>'}</td>
+    <td style="font-size:12px;color:var(--gray-600)">${r.note}</td></tr>`
+  ).join('');
+}
+
+// ============================================================
+// RATE REFERENCE
+// ============================================================
+const RATE_DATA=[
+  {cat:'Food',desc:'Fresh milk, curd, lassi (unpackaged)',rate:'0%',hsn:'0401',note:'Exempt'},
+  {cat:'Food',desc:'Packaged branded dairy',rate:'5%',hsn:'0402-0406',note:''},
+  {cat:'Food',desc:'Rice, wheat, pulses (unbranded bulk)',rate:'0%',hsn:'1006',note:'Exempt'},
+  {cat:'Food',desc:'Branded atta, rice, cereals',rate:'5%',hsn:'1101',note:''},
+  {cat:'Food',desc:'Biscuits, bakery products',rate:'18%',hsn:'1905',note:''},
+  {cat:'Food',desc:'Restaurant (non-AC)',rate:'5%',hsn:'9963',note:'No ITC'},
+  {cat:'Food',desc:'Restaurant (AC/star hotel)',rate:'5%',hsn:'9963',note:'No ITC'},
+  {cat:'Construction',desc:'Cement (OPC/PPC/all types)',rate:'28%',hsn:'2523',note:'High rate'},
+  {cat:'Construction',desc:'TMT steel bars, rods',rate:'18%',hsn:'7213',note:''},
+  {cat:'Construction',desc:'Sand, gravel (mining)',rate:'5%',hsn:'2505',note:''},
+  {cat:'Construction',desc:'Bricks (clay), tiles',rate:'12%',hsn:'6901',note:''},
+  {cat:'Electronics',desc:'Mobile phones',rate:'18%',hsn:'8517',note:''},
+  {cat:'Electronics',desc:'Computers, laptops, tablets',rate:'18%',hsn:'8471',note:''},
+  {cat:'Electronics',desc:'Air conditioners',rate:'28%',hsn:'8415',note:'+cess'},
+  {cat:'Electronics',desc:'LED lights',rate:'12%',hsn:'9405',note:''},
+  {cat:'Textiles',desc:'Cotton fabric / yarn (>₹1000/piece)',rate:'5%',hsn:'5208',note:''},
+  {cat:'Textiles',desc:'Readymade garments >₹1000',rate:'12%',hsn:'6201',note:''},
+  {cat:'Vehicles',desc:'Passenger car (petrol ≤1200cc)',rate:'28%',hsn:'8703',note:'+1% cess'},
+  {cat:'Vehicles',desc:'Motorcycles >350cc',rate:'28%',hsn:'8711',note:'+3% cess'},
+  {cat:'Services',desc:'Professional services (CA/CS/Law)',rate:'18%',hsn:'9982',note:''},
+  {cat:'Services',desc:'Financial services / banking',rate:'18%',hsn:'9971',note:''},
+  {cat:'Services',desc:'Healthcare, hospital, medical',rate:'0%',hsn:'9993',note:'Exempt'},
+  {cat:'Services',desc:'Education (school/university)',rate:'0%',hsn:'9992',note:'Exempt'},
+  {cat:'Services',desc:'IT / software development',rate:'18%',hsn:'9983',note:''},
+  {cat:'Services',desc:'GTA (goods transport)',rate:'5%',hsn:'9965',note:'RCM if GTA'},
+  {cat:'Services',desc:'Renting of immovable property (commercial)',rate:'18%',hsn:'9972',note:''},
+  {cat:'Gold',desc:'Gold / silver / precious metals',rate:'3%',hsn:'7113',note:''},
+  {cat:'FMCG',desc:'Soap, detergent, toothpaste',rate:'18%',hsn:'3401',note:''},
+  {cat:'FMCG',desc:'Tobacco products',rate:'28%',hsn:'2401',note:'+cess'},
+  {cat:'Petroleum',desc:'Petrol, diesel (outside GST)',rate:'N/A',hsn:'2710',note:'State VAT applies'},
+];
+function renderRates(filter=''){
+  const data=filter?RATE_DATA.filter(r=>r.desc.toLowerCase().includes(filter.toLowerCase())||r.cat.toLowerCase().includes(filter.toLowerCase())||r.rate.includes(filter)):RATE_DATA;
+  document.getElementById('rateBody').innerHTML=data.map(r=>`
+    <tr><td><span class="badge badge-gray">${r.cat}</span></td><td>${r.desc}</td>
+    <td><span class="badge ${r.rate==='0%'||r.rate==='N/A'?'badge-green':r.rate.includes('28')?'badge-red':r.rate.includes('18')?'badge-orange':'badge-blue'}">${r.rate}</span></td>
+    <td style="font-family:'DM Mono',monospace;font-size:12px">${r.hsn}</td>
+    <td style="font-size:12px;color:var(--gray-500)">${r.note}</td></tr>`).join('');
+}
+function filterRates(){renderRates(gV('rateSearch'))}
+
+// ============================================================
+// INIT
+// ============================================================
+renderDueDates();
+renderITC();
+renderRates();
+calcGST();
+
+
+
+
+</script>
+</body>
+</html>

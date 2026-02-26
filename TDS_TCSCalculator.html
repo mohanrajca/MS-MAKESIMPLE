@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TDS / TCS Complete Calculator | MS Associates</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --navy:#0f2942;--blue:#1e4d8c;--blue-light:#2563eb;--blue-pale:#eff6ff;
+  --teal:#0d7377;--teal-pale:#f0fdfa;
+  --red:#dc2626;--red-pale:#fef2f2;
+  --orange:#d97706;--orange-pale:#fffbeb;
+  --green:#059669;--green-pale:#f0fdf4;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;
+  --gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f0f2f8;color:var(--gray-800);font-size:14px}
+/* HEADER */
+.app-header{background:linear-gradient(160deg,#0f2942 0%,#1e4d8c 70%,#2563eb 100%);color:white;padding:0;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.header-top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.1)}
+.header-brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:42px;height:42px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid rgba(255,255,255,.2)}
+.brand-text h1{font-size:19px;font-weight:700}
+.brand-text p{font-size:11px;opacity:.7;margin-top:2px}
+.header-controls{display:flex;gap:8px;align-items:center}
+.fy-select{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:white;padding:6px 12px;border-radius:6px;font-size:13px;font-family:'Inter',sans-serif;cursor:pointer}
+.fy-select option{background:#1e4d8c;color:white}
+.btn-hdr{padding:7px 14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:white;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;font-family:'Inter',sans-serif;transition:all .2s}
+.btn-hdr:hover{background:rgba(255,255,255,.22)}
+/* MAIN TABS */
+.main-tabs{display:flex;overflow-x:auto;padding:0 24px;background:rgba(0,0,0,.12)}
+.main-tab{padding:11px 18px;cursor:pointer;font-size:13px;font-weight:500;color:rgba(255,255,255,.65);border-bottom:3px solid transparent;white-space:nowrap;transition:all .18s;font-family:'Inter',sans-serif}
+.main-tab:hover{color:white;background:rgba(255,255,255,.07)}
+.main-tab.active{color:white;border-bottom-color:#60a5fa;font-weight:600}
+/* CONTENT */
+.content{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+/* CARDS */
+.card{background:white;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid var(--gray-200);padding:20px;margin-bottom:16px}
+.card-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--gray-100)}
+.card-title{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+.card-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.icon-blue{background:var(--blue-pale)}
+.icon-teal{background:var(--teal-pale)}
+.icon-orange{background:var(--orange-pale)}
+/* FORMS */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.span2{grid-column:span 2}
+label{font-size:11px;font-weight:600;color:var(--gray-500);letter-spacing:.4px;text-transform:uppercase}
+input,select{padding:8px 11px;border:1.5px solid var(--gray-200);border-radius:7px;font-size:13px;font-family:'Inter',sans-serif;color:var(--gray-800);transition:border .15s,box-shadow .15s;background:white}
+input:focus,select:focus{border-color:var(--blue-light);outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.hint{font-size:10.5px;color:var(--gray-400);margin-top:2px;line-height:1.4}
+/* RESULT PANEL */
+.result-panel{background:linear-gradient(135deg,var(--blue-pale),#e0ecff);border:1.5px solid #93c5fd;border-radius:10px;padding:18px}
+.result-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed #bfdbfe;font-size:13px}
+.result-row:last-child{border:none;font-weight:700;font-size:16px;color:var(--navy);padding-top:12px}
+.result-row.sub{padding-left:14px;color:var(--gray-500);font-size:12px}
+.result-row .lbl{color:var(--gray-700)}
+.result-row .val{font-weight:600;font-family:'JetBrains Mono',monospace;font-size:13px}
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-red{background:#fee2e2;color:#991b1b}
+.badge-orange{background:#fef3c7;color:#92400e}
+.badge-blue{background:#dbeafe;color:#1e40af}
+.badge-teal{background:#ccfbf1;color:#0f766e}
+.badge-purple{background:#ede9fe;color:#5b21b6}
+.badge-gray{background:var(--gray-100);color:var(--gray-600)}
+/* ALERTS */
+.alert{padding:11px 14px;border-radius:8px;margin:8px 0;font-size:13px;line-height:1.55;display:flex;gap:10px}
+.alert-success{background:var(--green-pale);border:1px solid #86efac;color:#14532d}
+.alert-warning{background:var(--orange-pale);border:1px solid #fcd34d;color:#78350f}
+.alert-danger{background:var(--red-pale);border:1px solid #fca5a5;color:#7f1d1d}
+.alert-info{background:var(--blue-pale);border:1px solid #93c5fd;color:#1e3a8a}
+.alert-teal{background:var(--teal-pale);border:1px solid #5eead4;color:#0f3740}
+/* BUTTONS */
+.btn{padding:9px 18px;border:none;border-radius:7px;cursor:pointer;font-size:13px;font-weight:600;font-family:'Inter',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--blue-light);color:white}
+.btn-primary:hover{background:var(--blue)}
+.btn-secondary{background:var(--gray-100);color:var(--gray-700)}
+.btn-secondary:hover{background:var(--gray-200)}
+.btn-teal{background:var(--teal);color:white}
+.btn-sm{padding:5px 11px;font-size:12px}
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{background:var(--navy);color:white;padding:10px 12px;text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.3px}
+.data-table td{padding:9px 12px;border-bottom:1px solid var(--gray-100);vertical-align:middle}
+.data-table tr:hover td{background:var(--blue-pale)}
+.data-table tr:nth-child(even) td{background:var(--gray-50)}
+.data-table .mono{font-family:'JetBrains Mono',monospace;font-size:12px}
+/* SECTION SEARCH */
+.section-search{padding:8px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:13px;width:100%;font-family:'Inter',sans-serif;margin-bottom:14px}
+.section-search:focus{border-color:var(--blue-light);outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+/* TDS CALCULATOR SECTION */
+.tds-calc-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:16px}
+@media(max-width:700px){.tds-calc-grid{grid-template-columns:1fr}}
+/* SECTION CARDS */
+.section-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:16px}
+.sec-card{background:white;border:1.5px solid var(--gray-200);border-radius:10px;padding:14px;cursor:pointer;transition:all .18s}
+.sec-card:hover{border-color:var(--blue-light);box-shadow:0 4px 12px rgba(37,99,235,.12);transform:translateY(-1px)}
+.sec-card.selected{border-color:var(--blue-light);background:var(--blue-pale);box-shadow:0 4px 12px rgba(37,99,235,.15)}
+.sec-card .sec-num{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--blue-light);margin-bottom:4px}
+.sec-card .sec-nature{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.sec-card .sec-rates{display:flex;gap:6px;flex-wrap:wrap}
+/* THRESHOLD BARS */
+.threshold-item{margin-bottom:10px}
+.threshold-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.threshold-bar{height:7px;background:var(--gray-200);border-radius:4px;overflow:hidden}
+.threshold-fill{height:100%;border-radius:4px;transition:width .4s}
+/* INTEREST CALC */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:700px){.two-col,.three-col{grid-column:span 1;grid-template-columns:1fr}}
+/* TCS section */
+.tcs-badge{background:linear-gradient(135deg,#0d7377,#14a085);color:white;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.3px}
+/* Print */
+@media print{
+  .app-header,.main-tabs,.no-print,.btn{display:none!important}
+  body{background:white}
+  .card{box-shadow:none;border:1px solid #ddd}
+}
+/* table-wrap */
+.table-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--gray-200)}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="brand-icon">🔢</div>
+      <div class="brand-text">
+        <h1>TDS / TCS Complete Calculator</h1>
+        <p>MS Associates · All Sections · FY 2024-25 to 2026-27 · Income Tax Act 1961</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select class="fy-select" id="fySelect" onchange="onFYChange()">
+        <option value="2026-27">FY 2026-27</option>
+        <option value="2025-26">FY 2025-26</option>
+        <option value="2024-25" selected>FY 2024-25</option>
+        <option value="2023-24">FY 2023-24</option>
+        <option value="2022-23">FY 2022-23</option>
+      </select>
+      <button class="btn-hdr" onclick="window.print()">🖨 Print</button>
+    </div>
+  </div>
+  <nav class="main-tabs">
+    <div class="main-tab active" onclick="showTab('tdsCalc',this)">🧮 TDS Calculator</div>
+    <div class="main-tab" onclick="showTab('tdsRef',this)">📋 All TDS Sections</div>
+    <div class="main-tab" onclick="showTab('tcsCalc',this)">📊 TCS Calculator</div>
+    <div class="main-tab" onclick="showTab('tcsRef',this)">📋 All TCS Sections</div>
+    <div class="main-tab" onclick="showTab('interestCalc',this)">⏱ Interest & Penalty</div>
+    <div class="main-tab" onclick="showTab('dueDates',this)">🗓 TDS Due Dates</div>
+  </nav>
+</div>
+
+<div class="content">
+
+<!-- ========================================= -->
+<!-- TAB 1: TDS CALCULATOR -->
+<!-- ========================================= -->
+<div id="tab-tdsCalc" class="tab-panel active">
+  <div class="tds-calc-grid">
+    <!-- LEFT: INPUTS -->
+    <div>
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-title"><div class="card-icon icon-blue">🔍</div>Select TDS Section</div>
+        </div>
+        <input type="text" class="section-search" id="sectionSearch" placeholder="Search section... e.g. 194C contractor, 194I rent, 194J professional" oninput="filterSections()">
+        <div id="sectionCardsContainer" style="max-height:320px;overflow-y:auto"></div>
+      </div>
+
+      <div class="card" id="calcInputCard">
+        <div class="card-hdr"><div class="card-title"><div class="card-icon icon-blue">⚙️</div>Payment Details</div></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Deductee Name</label>
+            <input type="text" id="deducteeName" placeholder="Name of payee" oninput="calcTDS()">
+          </div>
+          <div class="form-group">
+            <label>Deductee Type</label>
+            <select id="deducteeType" onchange="calcTDS()">
+              <option value="individual">Individual / HUF</option>
+              <option value="company">Company / Firm / LLP</option>
+              <option value="nri">Non-Resident (NRI / Foreign)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>PAN Furnished?</label>
+            <select id="panStatus" onchange="calcTDS()">
+              <option value="yes">Yes — PAN Available</option>
+              <option value="no">No — PAN Not Furnished (Sec 206AA)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>This Payment Amount (₹)</label>
+            <input type="number" id="paymentAmt" placeholder="0" min="0" oninput="calcTDS()">
+          </div>
+          <div class="form-group">
+            <label>Aggregate Paid This FY (₹)</label>
+            <input type="number" id="aggregateAmt" placeholder="0" min="0" oninput="calcTDS()">
+            <div class="hint">Total including this payment</div>
+          </div>
+          <div class="form-group">
+            <label>Payment / Credit Date</label>
+            <input type="date" id="paymentDate" oninput="calcTDS()">
+          </div>
+          <div class="form-group">
+            <label>Lower Deduction Certificate? (Sec 197)</label>
+            <select id="lowerCert" onchange="calcTDS()">
+              <option value="no">No</option>
+              <option value="yes">Yes — Certificate Rate (%)</option>
+            </select>
+          </div>
+          <div class="form-group" id="certRateGroup" style="display:none">
+            <label>Certificate Rate (%)</label>
+            <input type="number" id="certRate" placeholder="0" min="0" max="100" step="0.1" oninput="calcTDS()">
+          </div>
+        </div>
+        <div id="sectionInfoBox"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: RESULTS -->
+    <div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title"><div class="card-icon icon-blue">💰</div>TDS Computation</div></div>
+        <div class="result-panel">
+          <div class="result-row"><span class="lbl">Selected Section</span><span class="val" id="r-section">—</span></div>
+          <div class="result-row"><span class="lbl">Nature of Payment</span><span class="val" id="r-nature">—</span></div>
+          <div class="result-row"><span class="lbl">TDS Applicable?</span><span class="val" id="r-applicable">—</span></div>
+          <div class="result-row"><span class="lbl">Applicable Rate</span><span class="val" id="r-rate">—</span></div>
+          <div class="result-row"><span class="lbl">Gross Payment</span><span class="val" id="r-gross">—</span></div>
+          <div class="result-row"><span class="lbl">TDS Amount</span><span class="val" id="r-tds" style="color:var(--red)">—</span></div>
+          <div class="result-row"><span class="lbl">Net Amount to Party</span><span class="val" id="r-net">—</span></div>
+        </div>
+        <div id="tdsAlerts" style="margin-top:12px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><div class="card-title"><div class="card-icon icon-blue">📅</div>TDS Deposit Due Date</div></div>
+        <div id="dueDateResult"><div class="alert alert-info">⏳ Enter payment date to see TDS deposit due date.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><div class="card-title"><div class="card-icon icon-blue">📊</div>Threshold Status</div></div>
+        <div id="thresholdResult"><div style="color:var(--gray-400);font-size:13px">Enter payment details to see threshold analysis.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================= -->
+<!-- TAB 2: ALL TDS SECTIONS REFERENCE -->
+<!-- ========================================= -->
+<div id="tab-tdsRef" class="tab-panel">
+  <div class="card">
+    <div class="card-hdr">
+      <div class="card-title"><div class="card-icon icon-blue">📋</div>All TDS Sections — Rate Reference</div>
+      <input type="text" id="refSearch" placeholder="Search section, nature, rate..." oninput="filterRef()" style="width:260px;font-size:12px;padding:6px 10px;border:1.5px solid var(--gray-200);border-radius:6px;font-family:'Inter',sans-serif">
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Nature of Payment</th>
+            <th>Threshold</th>
+            <th>Rate — Ind/HUF</th>
+            <th>Rate — Co/Firm</th>
+            <th>No PAN (206AA)</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody id="refTableBody"></tbody>
+      </table>
+    </div>
+    <div class="alert alert-info" style="margin-top:12px">⚠️ <strong>Key Notes:</strong> No surcharge/cess on TDS for resident individual payees under most sections. | Rates shown are basic rates — verify current Finance Act. | Section 206AB (12%) applies where ITR not filed by deductee for 2 preceding years if TDS > ₹50,000 in each year.</div>
+  </div>
+</div>
+
+<!-- ========================================= -->
+<!-- TAB 3: TCS CALCULATOR -->
+<!-- ========================================= -->
+<div id="tab-tcsCalc" class="tab-panel">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-hdr"><div class="card-title"><div class="card-icon icon-teal">🧮</div>TCS Calculator</div></div>
+      <div class="form-grid">
+        <div class="form-group span2">
+          <label>TCS Section / Nature</label>
+          <select id="tcsSection" onchange="calcTCS()">
+            <option value="">— Select Section —</option>
+            <option value="206C1a">206C(1)(a) — Alcoholic liquor for human consumption</option>
+            <option value="206C1b">206C(1)(b) — Timber obtained under forest lease</option>
+            <option value="206C1c">206C(1)(c) — Timber obtained by other modes</option>
+            <option value="206C1d">206C(1)(d) — Any other forest produce (not Tendu)</option>
+            <option value="206C1e">206C(1)(e) — Scrap</option>
+            <option value="206C1f">206C(1)(f) — Minerals (coal, lignite, iron ore)</option>
+            <option value="206C1g">206C(1G) — Remittance under LRS (others)</option>
+            <option value="206C1gOE">206C(1G) — Overseas tour package</option>
+            <option value="206C1gEdu">206C(1G) — Education loan remittance</option>
+            <option value="206C1h">206C(1H) — Sale of goods (>₹50L in FY)</option>
+            <option value="206C1i">206C(1F) — Motor vehicle >₹10 lakh</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Buyer / Collectee Type</label>
+          <select id="tcsBuyerType" onchange="calcTCS()">
+            <option value="resident">Resident</option>
+            <option value="nri">Non-Resident</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>PAN Furnished?</label>
+          <select id="tcsPan" onchange="calcTCS()">
+            <option value="yes">Yes</option>
+            <option value="no">No (206CC — double rate)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Transaction / Sale Value (₹)</label>
+          <input type="number" id="tcsSaleAmt" placeholder="0" min="0" oninput="calcTCS()">
+        </div>
+        <div class="form-group">
+          <label>Aggregate Sales to This Buyer (FY) (₹)</label>
+          <input type="number" id="tcsAggregate" placeholder="0" min="0" oninput="calcTCS()">
+          <div class="hint">For Sec 206C(1H) — threshold ₹50 lakh</div>
+        </div>
+      </div>
+      <div id="tcsSectionInfo"></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title"><div class="card-icon icon-teal">💰</div>TCS Computation</div></div>
+        <div class="result-panel" style="background:linear-gradient(135deg,var(--teal-pale),#ccfbf1);border-color:#5eead4">
+          <div class="result-row"><span class="lbl">Section</span><span class="val" id="tcs-sec">—</span></div>
+          <div class="result-row"><span class="lbl">TCS Applicable?</span><span class="val" id="tcs-applicable">—</span></div>
+          <div class="result-row"><span class="lbl">TCS Rate</span><span class="val" id="tcs-rate">—</span></div>
+          <div class="result-row"><span class="lbl">Transaction Value</span><span class="val" id="tcs-val">—</span></div>
+          <div class="result-row"><span class="lbl">Taxable Amount</span><span class="val" id="tcs-taxable">—</span></div>
+          <div class="result-row"><span class="lbl">TCS to Collect</span><span class="val" id="tcs-tcs" style="color:var(--teal)">—</span></div>
+          <div class="result-row"><span class="lbl">Invoice to Buyer</span><span class="val" id="tcs-invoice">—</span></div>
+        </div>
+        <div id="tcsAlerts" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title"><div class="card-icon icon-teal">ℹ️</div>TCS Key Rules</div></div>
+        <table class="data-table">
+          <thead><tr><th>Aspect</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Remittance (LRS)</td><td>TCS @ 20% on amounts exceeding ₹7 lakh per FY (education/medical exempt)</td></tr>
+            <tr><td>206C(1H) Goods</td><td>TCS @ 0.1% on receipt from buyer exceeding ₹50L in FY. Seller turnover &gt; ₹10 Cr</td></tr>
+            <tr><td>Motor Vehicle</td><td>TCS @ 1% on sale price &gt; ₹10 lakh</td></tr>
+            <tr><td>No PAN (Sec 206CC)</td><td>TCS @ higher of: double rate or 5%</td></tr>
+            <tr><td>Deposit Due Date</td><td>7th of next month (March: 30 April)</td></tr>
+            <tr><td>Certificate (Form 27D)</td><td>Issue to buyer within 15 days of due date of quarterly return</td></tr>
+            <tr><td>Return (Form 27EQ)</td><td>Quarterly — July 15, Oct 15, Jan 15, May 15</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================= -->
+<!-- TAB 4: ALL TCS SECTIONS -->
+<!-- ========================================= -->
+<div id="tab-tcsRef" class="tab-panel">
+  <div class="card">
+    <div class="card-hdr"><div class="card-title"><div class="card-icon icon-teal">📋</div>All TCS Sections — Complete Reference</div></div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Section</th><th>Nature of Transaction</th><th>Threshold</th><th>TCS Rate</th><th>No PAN</th><th>Notes</th></tr></thead>
+        <tbody id="tcsRefBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================= -->
+<!-- TAB 5: INTEREST & PENALTY -->
+<!-- ========================================= -->
+<div id="tab-interestCalc" class="tab-panel">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-hdr"><div class="card-title"><div class="card-icon icon-orange">⏱</div>Interest Calculator</div></div>
+      <div class="alert alert-info">Section 201(1A): 1% p.m. for non-deduction | 1.5% p.m. for non-deposit after deduction</div>
+      <div class="form-grid" style="margin-top:12px">
+        <div class="form-group">
+          <label>Interest Type</label>
+          <select id="intType" onchange="calcInterest()">
+            <option value="1">Non-deduction (1% p.m.) — Sec 201(1A)</option>
+            <option value="1.5">Non-deposit after deduction (1.5% p.m.) — Sec 201(1A)</option>
+            <option value="1_tcs">TCS Non-collection (1% p.m.) — Sec 206C(7)</option>
+            <option value="1.5_tcs">TCS Non-deposit (1.5% p.m.) — Sec 206C(7)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>TDS / TCS Amount (₹)</label>
+          <input type="number" id="intTDSAmt" placeholder="0" min="0" oninput="calcInterest()">
+        </div>
+        <div class="form-group">
+          <label>Date of Deduction / Transaction</label>
+          <input type="date" id="intFromDate" oninput="calcInterest()">
+        </div>
+        <div class="form-group">
+          <label>Date of Deposit / Today</label>
+          <input type="date" id="intToDate" oninput="calcInterest()">
+        </div>
+      </div>
+      <div class="result-panel" id="intResult">
+        <div class="result-row"><span class="lbl">TDS / TCS Amount</span><span class="val" id="int-tds">—</span></div>
+        <div class="result-row"><span class="lbl">Delay (Months, part counted)</span><span class="val" id="int-months">—</span></div>
+        <div class="result-row"><span class="lbl">Interest Rate</span><span class="val" id="int-rate">—</span></div>
+        <div class="result-row"><span class="lbl">Interest Amount</span><span class="val" id="int-interest" style="color:var(--red)">—</span></div>
+        <div class="result-row"><span class="lbl">Total Payable (TDS + Interest)</span><span class="val" id="int-total" style="color:var(--red);font-size:17px">—</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title"><div class="card-icon icon-orange">⚖️</div>Penalties Reference</div></div>
+        <table class="data-table">
+          <thead><tr><th>Provision</th><th>Nature</th><th>Penalty / Consequence</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">Sec 271C</td><td>Failure to deduct TDS</td><td>Penalty equal to TDS not deducted</td></tr>
+            <tr><td class="mono">Sec 271CA</td><td>Failure to collect TCS</td><td>Penalty equal to TCS not collected</td></tr>
+            <tr><td class="mono">Sec 272A(2)(g)</td><td>Failure to file TDS return</td><td>₹200 per day of default (max = TDS amount)</td></tr>
+            <tr><td class="mono">Sec 234E</td><td>Late filing of TDS/TCS return</td><td>₹200 per day (max = TDS amount)</td></tr>
+            <tr><td class="mono">Sec 271H</td><td>Incorrect TDS return / statement</td><td>₹10,000 to ₹1,00,000</td></tr>
+            <tr><td class="mono">Sec 201(1)</td><td>Deemed assessee-in-default</td><td>TDS amount + interest recoverable from deductor</td></tr>
+            <tr><td class="mono">Sec 276B</td><td>Failure to deposit TDS (criminal)</td><td>Imprisonment 3 months to 7 years + fine</td></tr>
+            <tr><td class="mono">Sec 40(a)(ia)</td><td>Disallowance of expense</td><td>30% of expense disallowed if TDS not deducted/deposited</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><div class="card-title"><div class="card-icon icon-orange">📋</div>Form Reference</div></div>
+        <table class="data-table">
+          <thead><tr><th>Form</th><th>Purpose</th><th>Due Date</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">Form 24Q</td><td>TDS on salary (quarterly return)</td><td>Q1-Q3: Jul/Oct/Jan 31st, Q4: May 31</td></tr>
+            <tr><td class="mono">Form 26Q</td><td>TDS on non-salary payments</td><td>Q1-Q3: Jul/Oct/Jan 31st, Q4: May 31</td></tr>
+            <tr><td class="mono">Form 27Q</td><td>TDS on payments to NRI</td><td>Q1-Q3: Jul/Oct/Jan 31st, Q4: May 31</td></tr>
+            <tr><td class="mono">Form 27EQ</td><td>TCS quarterly return</td><td>Jul 15, Oct 15, Jan 15, May 15</td></tr>
+            <tr><td class="mono">Form 16</td><td>TDS certificate — salary (to employee)</td><td>15 June after FY end</td></tr>
+            <tr><td class="mono">Form 16A</td><td>TDS certificate — non-salary</td><td>15 days from due date of quarterly return</td></tr>
+            <tr><td class="mono">Form 15G</td><td>Declaration for Nil TDS (residents)</td><td>At start of FY / before payment</td></tr>
+            <tr><td class="mono">Form 15H</td><td>Declaration for Nil TDS (senior citizens)</td><td>At start of FY / before payment</td></tr>
+            <tr><td class="mono">Form 27D</td><td>TCS certificate to buyer</td><td>15 days from due date of quarterly return</td></tr>
+            <tr><td class="mono">ITNS 281</td><td>Challan for TDS/TCS deposit</td><td>By TDS deposit due date</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================= -->
+<!-- TAB 6: DUE DATES -->
+<!-- ========================================= -->
+<div id="tab-dueDates" class="tab-panel">
+  <div class="card">
+    <div class="card-hdr"><div class="card-title"><div class="card-icon icon-blue">🗓</div>TDS / TCS Deposit & Filing Due Dates</div></div>
+    <div id="tdsDueDateTable"></div>
+    <div class="alert alert-warning" style="margin-top:14px">⚠️ <strong>Government deductors:</strong> Same day deposit required. March TDS: Deposit by 30 April (extended). All deposits via ITNS 281 challan using TAN.</div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-title"><div class="card-icon icon-blue">📋</div>Quarterly TDS Return Due Dates</div></div>
+    <table class="data-table">
+      <thead><tr><th>Quarter</th><th>Period</th><th>Form 24Q / 26Q / 27Q</th><th>Form 27EQ (TCS)</th><th>Form 16A Issue</th></tr></thead>
+      <tbody id="returnDueDates"></tbody>
+    </table>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+// ============================================================
+// UTILITIES
+// ============================================================
+function fINR(n){
+  if(n===undefined||n===null||isNaN(n))return'₹0';
+  const neg=n<0;n=Math.abs(Math.round(n));
+  let s=n.toString();
+  if(s.length<=3)return(neg?'-':'')+'₹'+s;
+  let l=s.slice(-3),r=s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',');
+  return(neg?'-':'')+'₹'+r+','+l;
+}
+function pN(id){const e=document.getElementById(id);return e?parseFloat(e.value)||0:0}
+function gV(id){const e=document.getElementById(id);return e?e.value:''}
+function sV(id,v){const e=document.getElementById(id);if(e)e.innerHTML=v}
+function daysBetween(a,b){return Math.floor((new Date(b)-new Date(a))/86400000)}
+
+// ============================================================
+// TABS
+// ============================================================
+function showTab(id,el){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  el.classList.add('active');
+}
+function onFYChange(){renderTDSDueDates();renderReturnDates()}
+
+// ============================================================
+// TDS SECTIONS DATA
+// ============================================================
+const TDS_SECTIONS=[
+  {id:'192',sec:'192',nature:'Salary',threshold:'Slab exemption limit',indRate:null,coRate:null,noPanRate:20,note:'TDS at average rate on estimated salary. New regime default from FY 2023-24. No separate threshold — based on taxable salary.',special:'salary'},
+  {id:'192A',sec:'192A',nature:'Premature withdrawal from EPF (<5 yrs service)',threshold:'₹50,000',indRate:10,coRate:10,noPanRate:20,note:'If PAN not given: TDS @ maximum marginal rate (30%). Applicable only on premature withdrawal.'},
+  {id:'193',sec:'193',nature:'Interest on Securities (Govt/Debentures)',threshold:'₹10,000 (listed debentures), ₹0 (others)',indRate:10,coRate:10,noPanRate:20,note:'Interest on debentures listed on stock exchange: threshold ₹5,000.'},
+  {id:'194',sec:'194',nature:'Dividend (listed company)',threshold:'₹5,000',indRate:10,coRate:10,noPanRate:20,note:'From AY 2021-22, dividend taxable in hands of shareholder. TDS u/s 194 applicable.'},
+  {id:'194A',sec:'194A',nature:'Interest other than securities (Bank/FD/Loan)',threshold:'₹40,000 (bank/post), ₹50,000 (senior citizen), ₹5,000 (others)',indRate:10,coRate:10,noPanRate:20,note:'Sec 194A. Bank/Co-op threshold: ₹40,000 (₹50,000 for senior citizens). Others: ₹5,000.'},
+  {id:'194B',sec:'194B',nature:'Winnings from Lottery / Crossword Puzzles',threshold:'₹10,000',indRate:30,coRate:30,noPanRate:30,note:'TDS @ 30% on entire amount if exceeds ₹10,000. No deductions allowed. For online games: Sec 194BA (2023-24+).'},
+  {id:'194BA',sec:'194BA',nature:'Winnings from Online Games',threshold:'₹0 (no threshold)',indRate:30,coRate:30,noPanRate:30,note:'Inserted from 01 July 2023. TDS on net winnings at time of withdrawal or year end. Rate 30%.'},
+  {id:'194BB',sec:'194BB',nature:'Winnings from Horse Races',threshold:'₹10,000',indRate:30,coRate:30,noPanRate:30,note:'TDS @ 30% on winnings exceeding ₹10,000 per event.'},
+  {id:'194C',sec:'194C',nature:'Payment to Contractor / Sub-contractor',threshold:'Single: ₹30,000 | Aggregate FY: ₹1,00,000',indRate:1,coRate:2,noPanRate:20,note:'Ind/HUF: 1%, Others: 2%. Transport contractor owning ≥10 vehicles: NIL (PAN required). Sub-contractor rates same.'},
+  {id:'194D',sec:'194D',nature:'Insurance Commission',threshold:'₹15,000',indRate:5,coRate:10,noPanRate:20,note:'Sec 194D. Commission paid to insurance agents. Ind/HUF: 5%, Company: 10%.'},
+  {id:'194DA',sec:'194DA',nature:'Life Insurance Maturity Proceeds',threshold:'₹1,00,000',indRate:5,coRate:5,noPanRate:20,note:'TDS on maturity amount where premium >10% of sum assured. Rate: 5% on income component (after TDS certificate).'},
+  {id:'194E',sec:'194E',nature:'Payments to Non-Resident Sportsmen / Entertainer',threshold:'Nil',indRate:20,coRate:20,noPanRate:20,note:'Plus surcharge and cess. Payments to foreign sportsmen/entertainers for performances in India.'},
+  {id:'194EE',sec:'194EE',nature:'Payments from NSS (National Savings Scheme)',threshold:'₹2,500',indRate:10,coRate:10,noPanRate:20,note:'TDS on interest/repayment from NSS. If PAN not furnished: 20%.'},
+  {id:'194F',sec:'194F',nature:'Repurchase of Mutual Fund Units by MF/UTI',threshold:'Nil',indRate:20,coRate:20,noPanRate:20,note:'TDS on repurchase price. Note: Omitted from 01 Oct 2024 (Finance Act 2024). Verify applicability.'},
+  {id:'194G',sec:'194G',nature:'Commission on sale of lottery tickets',threshold:'₹15,000',indRate:5,coRate:5,noPanRate:20,note:'Commission/remuneration paid to lottery ticket sellers.'},
+  {id:'194H',sec:'194H',nature:'Commission / Brokerage',threshold:'₹15,000',indRate:5,coRate:5,noPanRate:20,note:'Commission/brokerage to agents, brokers (except insurance — 194D, securities — 194D). Rate 5%.'},
+  {id:'194I_land',sec:'194I(a)',nature:'Rent — Plant, Machinery, Equipment',threshold:'₹2,40,000 per year',indRate:2,coRate:2,noPanRate:20,note:'Rent on P&M, equipment: 2%. Rent on land/building/furniture: 10% (Sec 194I(b)).'},
+  {id:'194I_land2',sec:'194I(b)',nature:'Rent — Land / Building / Furniture / Fittings',threshold:'₹2,40,000 per year',indRate:10,coRate:10,noPanRate:20,note:'Includes lease rent. If tenant is individual/HUF not subject to audit, 194IB applies (1%).'},
+  {id:'194IB',sec:'194IB',nature:'Rent paid by individual/HUF (not liable to audit)',threshold:'₹50,000 per month',indRate:5,coRate:5,noPanRate:20,note:'One-time TDS deduction at the time of last payment in FY or when vacating. Form 26QC challan. No TAN required.'},
+  {id:'194IC',sec:'194IC',nature:'Payment under Joint Development Agreement (JDA)',threshold:'Nil',indRate:10,coRate:10,noPanRate:20,note:'TDS on monetary consideration under JDA for land/building development.'},
+  {id:'194J_tech',sec:'194J(a)',nature:'Fees for Technical Services / Call Centre',threshold:'₹30,000',indRate:2,coRate:2,noPanRate:20,note:'From AY 2021-22: Technical/Call Centre fees reduced to 2%. Professional fees remain 10%.'},
+  {id:'194J_prof',sec:'194J(b)',nature:'Fees for Professional Services',threshold:'₹30,000',indRate:10,coRate:10,noPanRate:20,note:'Professional services include: legal, medical, engineering, architectural, accountancy, advertising.'},
+  {id:'194J_dir',sec:'194J — Director',nature:'Director Remuneration (non-salary)',threshold:'Nil',indRate:10,coRate:10,noPanRate:20,note:'Sitting fees, commission to directors (not salary). TDS at 10%.'},
+  {id:'194K',sec:'194K',nature:'Income from Mutual Fund / UTI Units',threshold:'₹5,000',indRate:10,coRate:10,noPanRate:20,note:'Dividend/income from MF units. Applicable where dividend is taxable (post 2020).'},
+  {id:'194LA',sec:'194LA',nature:'Compensation on compulsory acquisition of property',threshold:'₹2,50,000',indRate:10,coRate:10,noPanRate:20,note:'Agricultural land exempted. No TDS if paid for agricultural land.'},
+  {id:'194LBA',sec:'194LBA',nature:'Income from Business Trust (REIT/InvIT)',threshold:'Nil',indRate:10,coRate:10,noPanRate:20,note:'Dividends/interest distributed by REIT or InvIT to unit holders.'},
+  {id:'194M',sec:'194M',nature:'Payment by individual/HUF to contractor/professional >₹50L',threshold:'₹50,00,000',indRate:5,coRate:5,noPanRate:20,note:'For individuals/HUFs not liable to audit. Covers 194C/194J payments above ₹50L. Form 26QD. No TAN required.'},
+  {id:'194N',sec:'194N',nature:'Cash withdrawal from bank',threshold:'₹1 crore (normal), ₹20 lakh (ITR not filed 3 yrs)',indRate:2,coRate:2,noPanRate:5,note:'2% on amount exceeding ₹1 crore. 5% if ITR not filed in 3 years (for withdrawal >₹20L–1Cr: 2%; >1Cr: 5%).'},
+  {id:'194O',sec:'194O',nature:'TDS by E-commerce operator on payments to sellers',threshold:'₹5,00,000 (individual/HUF registered with PAN)',indRate:1,coRate:1,noPanRate:5,note:'E-commerce operators deduct TDS at 1% when paying to registered e-commerce participants.'},
+  {id:'194P',sec:'194P',nature:'TDS on Senior Citizen pensioners (75+)',threshold:'No return filing if 194P complied',indRate:null,coRate:null,noPanRate:20,note:'Specified banks to deduct TDS on total income of senior citizens (75+). Relieves from ITR filing.',special:'salary'},
+  {id:'194Q',sec:'194Q',nature:'TDS on purchase of goods by buyer (>₹50 lakh FY)',threshold:'₹50,00,000 per FY per seller',indRate:0.1,coRate:0.1,noPanRate:5,note:'Buyer (turnover >₹10 Cr) deducts 0.1% on purchase amount exceeding ₹50L. Does not apply if TCS u/s 206C(1H) deducted by seller.'},
+  {id:'194R',sec:'194R',nature:'TDS on perquisite / benefit provided in business',threshold:'₹20,000',indRate:10,coRate:10,noPanRate:20,note:'TDS on value of benefit/perquisite provided for business activity (gifts, freebies to agents/influencers etc.).'},
+  {id:'194S',sec:'194S',nature:'TDS on transfer of Virtual Digital Assets (Crypto)',threshold:'₹50,000 (specified persons), ₹10,000 (others)',indRate:1,coRate:1,noPanRate:20,note:'TDS @ 1% on sale of VDAs including crypto. Buyer deducts. No deductions from VDA income.'},
+  {id:'195',sec:'195',nature:'Payments to Non-Residents (other than salary)',threshold:'Nil (any taxable payment)',indRate:null,coRate:null,noPanRate:null,note:'Rate depends on nature of payment + DTAA provisions. Requires Form 15CA/15CB in most cases. Professional: 10-40%.',special:'195'},
+  {id:'196A',sec:'196A',nature:'Income of NRI from foreign currency bonds/units of MF',threshold:'Nil',indRate:20,coRate:20,noPanRate:20,note:''},
+  {id:'196C',sec:'196C',nature:'Income from foreign currency bonds, GDRs of Indian companies',threshold:'Nil',indRate:10,coRate:10,noPanRate:10,note:''},
+  {id:'196D',sec:'196D',nature:'Income of FIIs from securities',threshold:'Nil',indRate:20,coRate:20,noPanRate:20,note:'DTAA relief available. Advance filing of Nil TDS forms.'},
+];
+
+let selectedSection=TDS_SECTIONS.find(s=>s.id==='194C');
+
+function filterSections(){
+  const q=gV('sectionSearch').toLowerCase();
+  const filtered=q?TDS_SECTIONS.filter(s=>s.sec.toLowerCase().includes(q)||s.nature.toLowerCase().includes(q)||s.id.toLowerCase().includes(q)):TDS_SECTIONS;
+  renderSectionCards(filtered);
+}
+function renderSectionCards(list){
+  document.getElementById('sectionCardsContainer').innerHTML=list.map(s=>`
+    <div class="sec-card ${selectedSection&&selectedSection.id===s.id?'selected':''}" onclick="selectSection('${s.id}')">
+      <div class="sec-num">Sec ${s.sec}</div>
+      <div class="sec-nature">${s.nature}</div>
+      <div class="sec-rates">
+        ${s.special==='salary'?'<span class="badge badge-purple">Slab Rate</span>':s.special==='195'?'<span class="badge badge-gray">DTAA / Varied</span>':`<span class="badge badge-blue">Ind: ${s.indRate}%</span><span class="badge badge-orange">Co: ${s.coRate}%</span>`}
+        <span class="badge badge-gray">Threshold: ${s.threshold.split('|')[0].trim()}</span>
+      </div>
+    </div>`).join('');
+}
+function selectSection(id){
+  selectedSection=TDS_SECTIONS.find(s=>s.id===id);
+  renderSectionCards(TDS_SECTIONS);
+  calcTDS();
+  document.getElementById('sectionInfoBox').innerHTML=selectedSection?
+    `<div class="alert alert-info">📌 <strong>Sec ${selectedSection.sec} — ${selectedSection.nature}</strong><br>${selectedSection.note}</div>`:'';
+}
+function calcTDS(){
+  if(!selectedSection)return;
+  const s=selectedSection;
+  const dtype=gV('deducteeType'),pan=gV('panStatus');
+  const pmt=pN('paymentAmt'),agg=pN('aggregateAmt');
+  const pyDate=gV('paymentDate');
+  const lowerCert=gV('lowerCert'),certR=pN('certRate');
+  document.getElementById('certRateGroup').style.display=lowerCert==='yes'?'flex':'none';
+  // Determine threshold
+  let singleThreshold=0,aggThreshold=0;
+  const tStr=s.threshold.toLowerCase();
+  if(tStr.includes('nil')||tStr.includes('₹0')){singleThreshold=0;aggThreshold=0;}
+  else{
+    const nums=tStr.match(/₹[\d,]+/g);
+    if(nums){
+      const parse=v=>parseInt(v.replace(/[₹,]/g,''));
+      singleThreshold=parse(nums[0]||'0');
+      aggThreshold=nums.length>1?parse(nums[nums.length-1]):singleThreshold;
+    }
+  }
+  // Get rate
+  let rate,rateLabel,applicable=false;
+  if(s.special==='salary'){rate=null;applicable=pmt>0;rateLabel='Slab Rate';}
+  else if(s.special==='195'){rate=null;applicable=pmt>0;rateLabel='DTAA / Varied (see note)';}
+  else if(pan==='no'){
+    rate=Math.max(s.noPanRate||20,s.indRate||0);
+    rateLabel=rate+'% (No PAN — Sec 206AA)';
+    applicable=singleThreshold===0?pmt>0:(pmt>=singleThreshold||agg>=aggThreshold);
+  } else if(lowerCert==='yes'){
+    rate=certR;rateLabel=rate+'% (Lower Cert u/s 197)';
+    applicable=singleThreshold===0?pmt>0:(pmt>=singleThreshold||agg>=aggThreshold);
+  } else {
+    rate=dtype==='company'?(s.coRate||s.indRate):s.indRate;
+    rateLabel=rate+'%'+(dtype==='company'?' (Company/Firm)':' (Ind/HUF)');
+    applicable=singleThreshold===0?pmt>0:(pmt>=singleThreshold||agg>=aggThreshold);
+  }
+  const tdsAmt=applicable&&rate!=null?Math.round(pmt*rate/100):0;
+  const netAmt=pmt-tdsAmt;
+  sV('r-section',`<span class="badge badge-blue">Sec ${s.sec}</span>`);
+  sV('r-nature',s.nature);
+  sV('r-applicable',applicable?'<span class="badge badge-red">✅ TDS Applicable</span>':'<span class="badge badge-green">❌ Not Applicable</span>');
+  sV('r-rate',applicable?`<span class="badge ${pan==='no'?'badge-red':lowerCert==='yes'?'badge-teal':'badge-blue'}">${rateLabel}</span>`:'<span class="badge badge-gray">—</span>');
+  sV('r-gross',pmt>0?fINR(pmt):'—');
+  sV('r-tds',applicable&&pmt>0&&rate!=null?`<span style="color:var(--red);font-size:16px;font-weight:700">${fINR(tdsAmt)}</span>`:'₹0');
+  sV('r-net',pmt>0?fINR(netAmt):'—');
+  // Alerts
+  let alerts='';
+  if(pmt>0){
+    if(pan==='no')alerts+=`<div class="alert alert-danger">⚠️ <strong>Sec 206AA:</strong> PAN not furnished. TDS at higher of applicable rate or 20%. Obtain PAN immediately.</div>`;
+    if(lowerCert==='yes')alerts+=`<div class="alert alert-teal">📋 Lower deduction certificate u/s 197 applied. Ensure certificate is valid and limits not exhausted.</div>`;
+    if(!applicable&&singleThreshold>0)alerts+=`<div class="alert alert-success">✅ Below threshold (Single: ${fINR(singleThreshold)} | Aggregate: ${fINR(aggThreshold)}). No TDS for this payment.</div>`;
+    if(applicable&&rate!=null&&rate<20)alerts+=`<div class="alert alert-info">ℹ️ Deduct TDS of <strong>${fINR(tdsAmt)}</strong>. Net payable to party: <strong>${fINR(netAmt)}</strong>. Deposit by due date.</div>`;
+    if(agg>0&&agg>aggThreshold*0.7&&agg<aggThreshold&&!applicable)alerts+=`<div class="alert alert-warning">⚡ Aggregate ${fINR(agg)} approaching limit of ${fINR(aggThreshold)}. Remaining: ${fINR(aggThreshold-agg)}.</div>`;
+    if(s.id==='194IB')alerts+=`<div class="alert alert-info">📋 Sec 194IB: No TAN required. Deposit via Form 26QC online. One-time TDS at end of FY or vacancy.</div>`;
+    if(s.id==='194M')alerts+=`<div class="alert alert-info">📋 Sec 194M: No TAN required. Deposit via Form 26QD online. Applies to ind/HUF not liable to audit.</div>`;
+    if(s.id==='192')alerts+=`<div class="alert alert-warning">⚡ Salary TDS: Calculate estimated annual tax ÷ 12 months. Consider Old vs New regime option. Give Form 12BB.</div>`;
+  }
+  document.getElementById('tdsAlerts').innerHTML=alerts;
+  // Due date
+  const ddb=document.getElementById('dueDateResult');
+  if(pyDate){
+    const pd=new Date(pyDate),m=pd.getMonth(),y=pd.getFullYear();
+    const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    let dd,dds;
+    if(m===2){dd=new Date(y+1,3,30);dds='30 April '+(y+1);}
+    else{dd=new Date(y,m+1,7);dds='7 '+MONTHS[(m+1)%12]+' '+(m===11?y+1:y);}
+    const today=new Date(),dl=Math.floor((dd-today)/86400000);
+    const bc=dl<0?'alert-danger':dl<=7?'alert-warning':'alert-success';
+    const badge=dl<0?`<span class="badge badge-red">OVERDUE ${Math.abs(dl)} days</span>`:dl<=7?`<span class="badge badge-orange">${dl} days left</span>`:`<span class="badge badge-green">${dl} days left</span>`;
+    let html=`<div class="alert ${bc}">📅 <strong>TDS Deposit Due: ${dds}</strong> &nbsp;${badge}<br><small>Deposit via ITNS 281 challan (TAN required)</small></div>`;
+    if(dl<0&&tdsAmt>0){
+      const months=Math.ceil(Math.abs(dl)/30);
+      const interest=Math.round(tdsAmt*1.5/100*months);
+      html+=`<div class="result-panel" style="margin-top:8px"><div class="result-row"><span class="lbl">TDS Amount</span><span class="val">${fINR(tdsAmt)}</span></div><div class="result-row"><span class="lbl">Delay months (part)</span><span class="val">${months}</span></div><div class="result-row"><span class="lbl">Interest u/s 201(1A) @ 1.5%/mo</span><span class="val" style="color:var(--red)">${fINR(interest)}</span></div><div class="result-row"><span class="lbl">Total Payable</span><span class="val" style="color:var(--red)">${fINR(tdsAmt+interest)}</span></div></div>`;
+    }
+    ddb.innerHTML=html;
+  } else ddb.innerHTML='<div class="alert alert-info">⏳ Enter payment date to see deposit due date.</div>';
+  // Thresholds
+  const tb=document.getElementById('thresholdResult');
+  if(pmt>0&&singleThreshold>0){
+    const sp=Math.min(100,Math.round(pmt/singleThreshold*100));
+    const ap=aggThreshold>0?Math.min(100,Math.round(agg/aggThreshold*100)):0;
+    const sc=pmt>=singleThreshold?'var(--red)':pmt>singleThreshold*.7?'var(--orange)':'var(--green)';
+    const ac=agg>=aggThreshold?'var(--red)':agg>aggThreshold*.7?'var(--orange)':'var(--green)';
+    tb.innerHTML=`<div class="threshold-item"><div class="threshold-label"><span>Single Payment: ${fINR(pmt)} / ${fINR(singleThreshold)}</span><span style="color:${sc};font-weight:700">${sp}%</span></div><div class="threshold-bar"><div class="threshold-fill" style="width:${sp}%;background:${sc}"></div></div></div>${aggThreshold>0?`<div class="threshold-item"><div class="threshold-label"><span>Aggregate FY: ${fINR(agg)} / ${fINR(aggThreshold)}</span><span style="color:${ac};font-weight:700">${ap}%</span></div><div class="threshold-bar"><div class="threshold-fill" style="width:${ap}%;background:${ac}"></div></div></div>`:''}`;
+  } else tb.innerHTML='<div style="color:var(--gray-400);font-size:13px">Enter payment amount to see threshold progress.</div>';
+}
+
+// ============================================================
+// REFERENCE TABLE
+// ============================================================
+function renderRefTable(filter=''){
+  const data=filter?TDS_SECTIONS.filter(s=>s.sec.toLowerCase().includes(filter.toLowerCase())||s.nature.toLowerCase().includes(filter.toLowerCase())):TDS_SECTIONS;
+  document.getElementById('refTableBody').innerHTML=data.map(s=>`
+    <tr>
+      <td><span class="badge badge-blue mono" style="cursor:pointer" onclick="document.querySelector('.main-tab').click();selectSection('${s.id}')">${s.sec}</span></td>
+      <td>${s.nature}</td>
+      <td style="font-size:12px;color:var(--gray-600)">${s.threshold}</td>
+      <td>${s.special==='salary'?'<span class="badge badge-purple">Slab</span>':s.special==='195'?'<span class="badge badge-gray">DTAA</span>':s.indRate!=null?`<span class="badge badge-blue">${s.indRate}%</span>`:'—'}</td>
+      <td>${s.special==='salary'?'<span class="badge badge-purple">Slab</span>':s.special==='195'?'<span class="badge badge-gray">DTAA</span>':s.coRate!=null?`<span class="badge badge-orange">${s.coRate}%</span>`:'—'}</td>
+      <td>${s.noPanRate?`<span class="badge badge-red">${s.noPanRate}%</span>`:'—'}</td>
+      <td style="font-size:12px;color:var(--gray-500)">${s.note.substring(0,80)}${s.note.length>80?'…':''}</td>
+    </tr>`).join('');
+}
+function filterRef(){renderRefTable(gV('refSearch'))}
+
+// ============================================================
+// TCS CALCULATOR
+// ============================================================
+const TCS_DATA={
+  '206C1a':{sec:'206C(1)(a)',nature:'Alcoholic liquor for human consumption',threshold:0,rate:1,noPan:5,note:'TCS at 1% on sale value. Applicable to licensed sellers.'},
+  '206C1b':{sec:'206C(1)(b)',nature:'Timber (forest lease)',threshold:0,rate:2.5,noPan:5,note:''},
+  '206C1c':{sec:'206C(1)(c)',nature:'Timber (other modes)',threshold:0,rate:2.5,noPan:5,note:''},
+  '206C1d':{sec:'206C(1)(d)',nature:'Other forest produce (not tendu)',threshold:0,rate:2.5,noPan:5,note:'Tendu: 5%'},
+  '206C1e':{sec:'206C(1)(e)',nature:'Scrap',threshold:0,rate:1,noPan:5,note:'On sale of scrap'},
+  '206C1f':{sec:'206C(1)(f)',nature:'Minerals (coal/lignite/iron ore)',threshold:0,rate:1,noPan:5,note:'Applicable to mining companies'},
+  '206C1g':{sec:'206C(1G)',nature:'LRS Remittance (others)',threshold:700000,rate:20,noPan:40,note:'20% on amount exceeding ₹7 lakh per FY. From Oct 2023.'},
+  '206C1gOE':{sec:'206C(1G)',nature:'Overseas Tour Package',threshold:0,rate:5,noPan:10,note:'5% on full amount. No threshold. Includes ticket+hotel packages.'},
+  '206C1gEdu':{sec:'206C(1G)',nature:'Education Loan Remittance (LRS)',threshold:700000,rate:0.5,noPan:5,note:'0.5% on education loan amount via LRS exceeding ₹7L'},
+  '206C1h':{sec:'206C(1H)',nature:'Sale of goods (>₹50 lakh)',threshold:5000000,rate:0.1,noPan:1,note:'Seller (turnover >₹10 Cr) collects 0.1% on receipts >₹50L. Not if TDS u/s 194Q deducted.'},
+  '206C1i':{sec:'206C(1F)',nature:'Motor vehicle >₹10 lakh',threshold:1000000,rate:1,noPan:5,note:'TCS @ 1% on sale of any motor vehicle exceeding ₹10 lakh.'},
+};
+function calcTCS(){
+  const sid=gV('tcsSection');
+  if(!sid){sV('tcs-sec','—');sV('tcs-applicable','—');return}
+  const s=TCS_DATA[sid];
+  const buyerType=gV('tcsBuyerType'),pan=gV('tcsPan');
+  const saleAmt=pN('tcsSaleAmt'),agg=pN('tcsAggregate');
+  let rate=pan==='no'?Math.max(s.noPan,s.rate*2):s.rate;
+  let rateLabel=rate+'%'+(pan==='no'?' (No PAN — Sec 206CC)':'');
+  let applicable=s.threshold===0?saleAmt>0:agg>=s.threshold;
+  let taxable=s.threshold>0?Math.max(0,agg-s.threshold):saleAmt;
+  const tcsAmt=applicable?Math.round(taxable*rate/100):0;
+  const invoice=saleAmt+tcsAmt;
+  sV('tcs-sec',`<span class="badge badge-teal">${s.sec}</span>`);
+  sV('tcs-applicable',applicable?'<span class="badge badge-teal">✅ TCS Applicable</span>':'<span class="badge badge-gray">❌ Not Applicable</span>');
+  sV('tcs-rate',applicable?`<span class="badge ${pan==='no'?'badge-red':'badge-teal'}">${rateLabel}</span>`:'—');
+  sV('tcs-val',fINR(saleAmt));
+  sV('tcs-taxable',fINR(taxable));
+  sV('tcs-tcs',`<span style="color:var(--teal);font-size:16px;font-weight:700">${fINR(tcsAmt)}</span>`);
+  sV('tcs-invoice',fINR(invoice));
+  let alerts='';
+  if(saleAmt>0){
+    if(pan==='no')alerts+=`<div class="alert alert-danger">⚠️ <strong>Sec 206CC:</strong> PAN not furnished. TCS at higher of double rate or 5%.</div>`;
+    if(applicable)alerts+=`<div class="alert alert-teal">✅ Collect TCS of <strong>${fINR(tcsAmt)}</strong> from buyer. Total invoice: <strong>${fINR(invoice)}</strong>. Issue Form 27D.</div>`;
+    else if(s.threshold>0)alerts+=`<div class="alert alert-success">✅ Aggregate ${fINR(agg)} below threshold ${fINR(s.threshold)}. TCS not applicable yet.</div>`;
+    alerts+=`<div class="alert alert-info">📌 ${s.note}</div>`;
+  }
+  document.getElementById('tcsAlerts').innerHTML=alerts;
+}
+// TCS Reference Table
+const TCS_REF=[
+  {sec:'206C(1)(a)',nature:'Alcoholic liquor for human consumption',threshold:'—',rate:'1%',noPan:'5%',note:'Licensed sellers only'},
+  {sec:'206C(1)(b)',nature:'Timber (forest lease)',threshold:'—',rate:'2.5%',noPan:'5%',note:''},
+  {sec:'206C(1)(c)',nature:'Timber (other modes)',threshold:'—',rate:'2.5%',noPan:'5%',note:''},
+  {sec:'206C(1)(d)',nature:'Forest produce (not tendu)',threshold:'—',rate:'2.5%',noPan:'5%',note:''},
+  {sec:'206C(1)(e)',nature:'Tendu leaves',threshold:'—',rate:'5%',noPan:'10%',note:''},
+  {sec:'206C(1)(e)',nature:'Scrap',threshold:'—',rate:'1%',noPan:'5%',note:''},
+  {sec:'206C(1)(f)',nature:'Minerals — coal, lignite, iron ore',threshold:'—',rate:'1%',noPan:'5%',note:'Mining companies'},
+  {sec:'206C(1F)',nature:'Motor vehicle sale >₹10 lakh',threshold:'₹10,00,000',rate:'1%',noPan:'5%',note:'On amount exceeding threshold'},
+  {sec:'206C(1G)',nature:'LRS Remittance — overseas tour package',threshold:'—',rate:'5%',noPan:'10%',note:'On full amount'},
+  {sec:'206C(1G)',nature:'LRS Remittance — other purposes',threshold:'₹7,00,000 per FY',rate:'20%',noPan:'40%',note:'From Oct 2023. On amount exceeding ₹7L'},
+  {sec:'206C(1G)',nature:'LRS — Education (via education loan)',threshold:'₹7,00,000',rate:'0.5%',noPan:'5%',note:''},
+  {sec:'206C(1H)',nature:'Sale of goods (seller TO >₹10 Cr)',threshold:'₹50,00,000 per buyer',rate:'0.1%',noPan:'1%',note:'Not if buyer deducted 194Q TDS'},
+];
+function renderTCSRef(){
+  document.getElementById('tcsRefBody').innerHTML=TCS_REF.map(r=>`
+    <tr><td><span class="badge badge-teal mono">${r.sec}</span></td><td>${r.nature}</td><td style="font-size:12px">${r.threshold}</td>
+    <td><span class="badge badge-teal">${r.rate}</span></td><td><span class="badge badge-red">${r.noPan}</span></td>
+    <td style="font-size:12px;color:var(--gray-500)">${r.note}</td></tr>`).join('');
+}
+
+// ============================================================
+// INTEREST CALCULATOR
+// ============================================================
+function calcInterest(){
+  const type=gV('intType'),tds=pN('intTDSAmt');
+  const from=gV('intFromDate'),to=gV('intToDate');
+  if(!from||!to||!tds){sV('int-tds',fINR(tds)||'—');return}
+  const delay=Math.max(0,daysBetween(from,to));
+  const months=Math.ceil(delay/30);
+  const rate=type.startsWith('1.5')?1.5:1.0;
+  const interest=Math.round(tds*rate/100*months);
+  sV('int-tds',fINR(tds));
+  sV('int-months',months+' months ('+delay+' days)');
+  sV('int-rate',rate+'% per month');
+  sV('int-interest',`<span style="color:var(--red)">${fINR(interest)}</span>`);
+  sV('int-total',`<span style="color:var(--red);font-size:17px">${fINR(tds+interest)}</span>`);
+}
+
+// ============================================================
+// TDS DUE DATES
+// ============================================================
+function renderTDSDueDates(){
+  const fy=gV('fySelect')||'2024-25';
+  const fyStart=parseInt(fy.split('-')[0]);
+  const today=new Date();
+  const MONTHS_FULL=['April','May','June','July','August','September','October','November','December','January','February','March'];
+  const MONTHS_SHORT=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+  let rows='';
+  MONTHS_FULL.forEach((m,i)=>{
+    const mIdx=i<9?3+i:i-9,yr=i<9?fyStart:fyStart+1;
+    const nextM=(mIdx+1)%12,nextY=mIdx===11?yr+1:yr;
+    const isMarch=mIdx===2;
+    const dueD=isMarch?new Date(yr+1,3,30):new Date(nextY,nextM,7);
+    const dueStr=isMarch?`30 Apr ${yr+1}`:`7 ${MONTHS_SHORT[nextM]} ${nextY}`;
+    const dl=Math.floor((dueD-today)/86400000);
+    const badge=dl<0?`<span class="badge badge-red">Overdue ${Math.abs(dl)}d</span>`:dl<=7?`<span class="badge badge-orange">${dl}d left</span>`:`<span class="badge badge-green">${dl}d</span>`;
+    rows+=`<tr><td>${m} ${yr}</td><td>${dueStr}</td><td>${badge}</td><td>${dueStr}</td><td>${badge}</td></tr>`;
+  });
+  document.getElementById('tdsDueDateTable').innerHTML=`
+    <table class="data-table">
+      <thead><tr><th>Month</th><th>TDS Deposit Due (Other Deductors)</th><th>Status</th><th>TCS Deposit Due</th><th>Status</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+function renderReturnDates(){
+  const fy=gV('fySelect')||'2024-25';
+  const fyStart=parseInt(fy.split('-')[0]);
+  const quarters=[
+    ['Q1 (Apr-Jun)','31 Jul '+fyStart,'15 Jul '+fyStart,'15 Aug '+fyStart],
+    ['Q2 (Jul-Sep)','31 Oct '+fyStart,'15 Oct '+fyStart,'15 Nov '+fyStart],
+    ['Q3 (Oct-Dec)','31 Jan '+(fyStart+1),'15 Jan '+(fyStart+1),'15 Feb '+(fyStart+1)],
+    ['Q4 (Jan-Mar)','31 May '+(fyStart+1),'15 May '+(fyStart+1),'30 Jun '+(fyStart+1)],
+  ];
+  document.getElementById('returnDueDates').innerHTML=quarters.map(([q,r24,r27eq,f16a])=>
+    `<tr><td>${q}</td><td style="font-family:'JetBrains Mono',monospace;font-size:12px">${r24}</td><td style="font-family:'JetBrains Mono',monospace;font-size:12px">${r27eq}</td><td style="font-family:'JetBrains Mono',monospace;font-size:12px">${f16a}</td></tr>`
+  ).join('');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderSectionCards(TDS_SECTIONS);
+calcTDS();
+renderRefTable();
+renderTCSRef();
+renderTDSDueDates();
+renderReturnDates();
+document.getElementById('sectionInfoBox').innerHTML=
+  `<div class="alert alert-info">📌 <strong>Sec ${selectedSection.sec} — ${selectedSection.nature}</strong><br>${selectedSection.note}</div>`;
+
+document.querySelectorAll('input,select').forEach(el=>{
+  el.addEventListener('input',function(){
+    if(['intTDSAmt','intFromDate','intToDate','intType'].includes(this.id))calcInterest();
+    else if(['tcsSection','tcsBuyerType','tcsPan','tcsSaleAmt','tcsAggregate'].includes(this.id))calcTCS();
+    else calcTDS();
+  });
+  el.addEventListener('change',function(){
+    if(['intTDSAmt','intFromDate','intToDate','intType'].includes(this.id))calcInterest();
+    else if(['tcsSection','tcsBuyerType','tcsPan','tcsSaleAmt','tcsAggregate'].includes(this.id))calcTCS();
+    else calcTDS();
+  });
+});
+</script>
+</body>
+</html>
